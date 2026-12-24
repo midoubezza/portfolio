@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bezza Ahmed Amine | Developer &amp; UI/UX Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F8F6F5;
+      --surface: #F0E9E8;
+      --white: #FFFCFA;
+      --burgundy: #203B5B;
+      --burgundy-tint: rgba(90, 96, 116, 0.10);
+      --black: #0B1727;
+      --muted: #5A6074;
+      --line: rgba(32, 59, 91, 0.15);
+      --navy: #203B5B;
+      --midnight: #0B1727;
+      --slate: #5A6074;
+      --mauve: #A99BAA;
+      --peach: #F3C5B5;
+      --font-serif-ltr: 'Cormorant Garamond', Georgia, serif;
+      --font-sans-ltr: 'Inter', sans-serif;
+      --font-serif-ar: 'Amiri', Georgia, serif;
+      --font-sans-ar: 'Tajawal', sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--black);
+      font-family: var(--font-sans-ar);
+      line-height: 1.78;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="ltr"] body {
+      font-family: var(--font-sans-ltr);
+      line-height: 1.62;
+    }
+
+    .serif {
+      font-family: var(--font-serif-ar);
+      font-weight: 700;
+    }
+
+    html[dir="ltr"] .serif {
+      font-family: var(--font-serif-ltr);
+      font-weight: 600;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #203B5B, #5A6074, #A99BAA);
+      z-index: 999;
+    }
+
+    .wrap {
+      width: min(1180px, 90%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(247, 244, 250, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.15rem 0;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .logo-mark {
+      font-family: var(--font-serif-ltr);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      color: var(--black);
+    }
+
+    .logo-mark span {
+      color: var(--burgundy);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .logo-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .logo-role {
+      font-size: 0.66rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.9rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.25s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--black);
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--burgundy);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .lang-box {
+      position: relative;
+    }
+
+    .lang-trigger {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--black);
+      padding: 0.52rem 0.92rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .lang-trigger:hover {
+      border-color: var(--mauve);
+      background: #FFFFFF;
+    }
+
+    .lang-list {
+      position: absolute;
+      top: calc(100% + 6px);
+      inset-inline-end: 0;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-width: 126px;
+      box-shadow: 0 14px 30px rgba(11, 11, 11, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.25s var(--ease);
+    }
+
+    .lang-list.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .lang-list button {
+      width: 100%;
+      text-align: start;
+      background: none;
+      border: none;
+      padding: 0.62rem 0.9rem;
+      font-size: 0.82rem;
+      font-family: inherit;
+      color: var(--black);
+      cursor: pointer;
+    }
+
+    .lang-list button:hover {
+      background: #F0E9E8;
+      color: var(--navy);
+    }
+
+    .lang-trigger:focus-visible,
+    .lang-list button:focus-visible,
+    .btn-dark:focus-visible,
+    .btn-light:focus-visible,
+    a:focus-visible,
+    .email-btn:focus-visible {
+      outline: 2px solid var(--mauve);
+      outline-offset: 3px;
+    }
+
+    .btn-dark {
+      background: var(--burgundy);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.68rem 1.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--burgundy);
+      border-radius: 4px 18px 4px 18px;
+      transition: all 0.3s var(--ease);
+    }
+
+    .btn-dark:hover {
+      background: var(--slate);
+      border-color: var(--slate);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(11, 23, 39, 0.12);
+    }
+
+    .btn-dark:active {
+      background: var(--midnight);
+      border-color: var(--midnight);
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .btn-light {
+      background: transparent;
+      color: var(--black);
+      text-decoration: none;
+      padding: 0.68rem 1.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 18px 4px 18px 4px;
+      transition: all 0.3s var(--ease);
+    }
+
+    .btn-light:hover {
+      background: rgba(169, 155, 170, 0.12);
+      border-color: var(--mauve);
+      color: var(--navy);
+    }
+
+    .btn-light:active {
+      background: rgba(243, 197, 181, 0.24);
+      border-color: var(--slate);
+    }
+
+    .hero {
+      padding: 4.5rem 0 1.5rem;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 3.2rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 4.6vw, 4.05rem);
+      line-height: 1.18;
+      color: var(--black);
+      margin-bottom: 1.35rem;
+    }
+
+    html[dir="ltr"] .hero-title {
+      line-height: 1.06;
+    }
+
+    .hero-title .italic {
+      font-style: italic;
+      color: var(--burgundy);
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    .short-rule {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, #203B5B, #5A6074, #A99BAA, transparent);
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+      max-width: 450px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.6rem;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: min(390px, 100%);
+      aspect-ratio: 4 / 5;
+      border-radius: 190px 190px 16px 96px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(32, 59, 91, 0.22);
+      box-shadow: 0 24px 55px rgba(90, 96, 116, 0.12);
+      animation: gentleFloat 6.5s var(--ease) infinite;
+    }
+
+    .portrait-frame::after {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      border-radius: 180px 180px 10px 88px;
+      border: 1px solid rgba(32, 59, 91, 0.16);
+      pointer-events: none;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .portrait-frame:hover .hero-photo {
+      transform: scale(1.03);
+    }
+
+    .services-bar {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 2.5rem 0;
+      margin-top: 2.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-col {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      padding: 1.1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 4px 20px 4px 20px;
+      background: var(--bg);
+      transition: transform 0.3s var(--ease), border-color 0.3s ease;
+    }
+
+    .service-col:hover {
+      transform: translateY(-2px);
+      border-color: var(--mauve);
+      box-shadow: 0 6px 18px rgba(11, 23, 39, 0.06);
+    }
+
+    .service-num {
+      font-family: var(--font-serif-ltr);
+      font-size: 1.4rem;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+
+    .service-col h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--black);
+    }
+
+    .service-col p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .section {
+      padding: 5.5rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.4rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.4vw, 2.9rem);
+      line-height: 1.18;
+    }
+
+    .link-arrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .projects-empty {
+      background: var(--surface);
+      border-top: 2px solid var(--burgundy);
+      border-bottom: 2px solid var(--burgundy);
+      border-inline: 1px solid var(--line);
+      border-radius: 0 36px 0 36px;
+      padding: 4.5rem 2rem;
+      text-align: center;
+    }
+
+    .projects-empty h3 {
+      font-size: 1.85rem;
+      color: var(--burgundy);
+      margin-bottom: 0.55rem;
+    }
+
+    .projects-empty p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 470px;
+      margin: 0 auto;
+    }
+
+    .about-band {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 5.2rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.92fr 0.72fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .quote-frame {
+      position: relative;
+      background: var(--white);
+      border: 1px solid rgba(169, 155, 170, 0.55);
+      border-radius: 28px 6px 28px 6px;
+      padding: 2.8rem 2.1rem;
+      text-align: center;
+      box-shadow: 10px 10px 0 var(--burgundy-tint);
+    }
+
+    .quote-frame::before {
+      content: '“';
+      position: absolute;
+      top: -18px;
+      inset-inline-start: 24px;
+      background: var(--peach);
+      color: var(--midnight);
+      font-family: var(--font-serif-ltr);
+      font-size: 1.8rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .quote-frame p {
+      font-family: var(--font-serif-ltr);
+      font-size: 1.65rem;
+      font-weight: 600;
+      line-height: 1.24;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .quote-frame span {
+      display: block;
+      margin-top: 0.9rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--burgundy);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .signature {
+      font-family: var(--font-serif-ltr);
+      font-style: italic;
+      font-size: 1.7rem;
+      color: var(--burgundy);
+      margin-top: 1.35rem;
+    }
+
+    .stats-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      padding: 1rem 1.15rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-inline-start: 3px solid var(--burgundy);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .stat-row strong {
+      font-family: var(--font-serif-ltr);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1;
+    }
+
+    .stat-row span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cta-strip {
+      background: var(--burgundy-tint);
+      border-bottom: 1px solid var(--line);
+      padding: 2.7rem 0;
+    }
+
+    .cta-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-flex h2 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      color: var(--black);
+    }
+
+    footer {
+      background: var(--white);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 1fr 1.2fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-col h4 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: var(--burgundy);
+    }
+
+    .footer-col a,
+    .footer-col p,
+    .email-btn {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 0.55rem;
+      background: none;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-align: start;
+      transition: color 0.25s ease;
+    }
+
+    .footer-col a:hover,
+    .email-btn:hover {
+      color: var(--burgundy);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.6rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      nav {
+        display: none;
+      }
+      .hero-grid,
+      .about-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .portrait-frame {
+        max-width: 340px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress" id="progress"></div>
+
+  <header>
+    <div class="wrap topbar">
+      <a href="#home" class="logo">
+        <div class="logo-mark">B<span>/</span></div>
+        <div class="logo-text">
+          <span class="logo-name">Bezza Ahmed Amine</span>
+          <span class="logo-role" data-i18n="logo_role">Developer &amp; UI/UX</span>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#home" class="active" data-i18n="nav_home">الرئيسية</a>
+        <a href="#services" data-i18n="nav_services">الخدمات</a>
+        <a href="#work" data-i18n="nav_work">الأعمال</a>
+        <a href="#about" data-i18n="nav_about">نبذة عني</a>
+        <a href="#contact" data-i18n="nav_contact">تواصل</a>
+      </nav>
+
+      <div class="top-actions">
+        <div class="lang-box">
+          <button class="lang-trigger" id="langBtn">
+            <span id="langLabel">العربية</span> ▾
+          </button>
+          <div class="lang-list" id="langMenu">
+            <button data-lang="ar">العربية</button>
+            <button data-lang="en">English</button>
+            <button data-lang="fr">Français</button>
+          </div>
+        </div>
+        <a href="#contact" class="btn-dark" data-i18n="btn_talk">تواصل معي</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" data-i18n="hero_hi">مرحباً، أنا Bezza Ahmed Amine</p>
+          <h1 class="hero-title serif" data-i18n="hero_title">
+            مبرمج ومطور برامج حاسوب
+            <span class="italic">+ هاتف + مواقع + UI/UX Designer</span>
+          </h1>
+          <div class="short-rule"></div>
+          <p class="hero-desc" data-i18n="hero_desc">
+            أبني برامج حاسوب وتطبيقات هاتف ومواقع ويب عملية تجمع بين جودة الكود وأناقة التجربة البصرية.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn-dark" data-i18n="btn_work">تصفح أعمالي</a>
+            <a href="#about" class="btn-light" data-i18n="btn_about">نبذة عني</a>
+          </div>
+          <a href="#services" class="scroll-cue">
+            <span data-i18n="scroll_down">اسحب للأسفل</span>
+            <span>↓</span>
+          </a>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="portrait-frame">
+            <img src="portfolio.jpg" alt="Bezza Ahmed Amine" class="hero-photo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services-bar" id="services">
+      <div class="wrap services-grid">
+        <div class="service-col reveal">
+          <span class="service-num">01</span>
+          <div>
+            <h3 data-i18n="s1_t">برامج حاسوب</h3>
+            <p data-i18n="s1_d">تطوير أنظمة مكتبية مخصصة وسريعة لإدارة الأعمال والمشاريع.</p>
+          </div>
+        </div>
+        <div class="service-col reveal">
+          <span class="service-num">02</span>
+          <div>
+            <h3 data-i18n="s2_t">تطبيقات هاتف</h3>
+            <p data-i18n="s2_d">تطبيقات عملية متجاوبة تعمل بسلاسة على الهواتف الذكية.</p>
+          </div>
+        </div>
+        <div class="service-col reveal">
+          <span class="service-num">03</span>
+          <div>
+            <h3 data-i18n="s3_t">تطوير المواقع</h3>
+            <p data-i18n="s3_d">مواقع سريعة ومتناسقة مع جميع الشاشات بأداء مستقر.</p>
+          </div>
+        </div>
+        <div class="service-col reveal">
+          <span class="service-num">04</span>
+          <div>
+            <h3 data-i18n="s4_t">UI/UX Design</h3>
+            <p data-i18n="s4_d">واجهات نظيفة تركز على وضوح الاستخدام وتجربة الزائر.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="work_eye">أعمال مختارة</p>
+            <h2 class="section-title serif" data-i18n="work_title">المشاريع</h2>
+          </div>
+          <a href="#contact" class="link-arrow" data-i18n="work_link">اطلب مشروعك ←</a>
+        </div>
+
+        <div class="projects-empty reveal">
+          <h3 class="serif" data-i18n="empty_t">قريباً</h3>
+          <p data-i18n="empty_d">سيتم إضافة المشاريع البرمجية والتصميمية في هذا القسم لاحقاً.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="about_eye">نبذة عني</p>
+          <h2 class="section-title serif" data-i18n="about_title">
+            البرمجة ليست فقط كيف يبدو البرنامج، بل كيف يعمل بسلاسة.
+          </h2>
+          <p class="hero-desc" style="margin-top: 1.2rem; margin-bottom: 0;" data-i18n="about_desc">
+            أركز على بناء حلول عملية ومستقرة تجمع بين البرمجة النظيفة والتصميم الهادئ المريح للمستخدم.
+          </p>
+          <div class="signature">Bezza Ahmed Amine</div>
+        </div>
+
+        <div class="quote-frame reveal">
+          <p>Good Code<br />Is Good<br />Business.</p>
+          <span>Bezza Ahmed Amine</span>
+        </div>
+
+        <div class="stats-list reveal">
+          <div class="stat-row">
+            <strong>4+</strong>
+            <span data-i18n="st1">تخصصات تطوير</span>
+          </div>
+          <div class="stat-row">
+            <strong>3</strong>
+            <span data-i18n="st2">لغات عمل</span>
+          </div>
+          <div class="stat-row">
+            <strong>100%</strong>
+            <span data-i18n="st3">تركيز على الجودة</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div class="wrap cta-flex reveal">
+        <div>
+          <p class="eyebrow" style="margin-bottom: 0.3rem;" data-i18n="cta_eye">هل لديك فكرة مشروع؟</p>
+          <h2 class="serif" data-i18n="cta_title">لنصنع معاً شيئاً مميزاً وعملياً.</h2>
+        </div>
+        <a href="#contact" class="btn-dark" data-i18n="cta_btn">لنعمل معاً</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="logo" style="align-items: flex-start;">
+          <div class="logo-mark">B<span>/</span></div>
+          <div class="logo-text">
+            <span class="logo-name">Bezza Ahmed Amine</span>
+            <span class="logo-role" data-i18n="logo_role">Developer &amp; UI/UX</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="f_links">روابط</h4>
+          <a href="#home" data-i18n="nav_home">الرئيسية</a>
+          <a href="#services" data-i18n="nav_services">الخدمات</a>
+          <a href="#work" data-i18n="nav_work">الأعمال</a>
+          <a href="#about" data-i18n="nav_about">نبذة عني</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="f_srv">الخدمات</h4>
+          <p data-i18n="s1_t">برامج حاسوب</p>
+          <p data-i18n="s2_t">تطبيقات هاتف</p>
+          <p data-i18n="s3_t">تطوير المواقع</p>
+          <p data-i18n="s4_t">UI/UX Design</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="f_contact">التواصل</h4>
+          <button class="email-btn" id="copyEmail">bezzaahmedamine@gmail.com</button>
+          <p id="copyNote" style="font-size: 0.76rem; color: var(--burgundy); min-height: 1rem;"></p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> Bezza Ahmed Amine. <span data-i18n="f_rights">جميع الحقوق محفوظة.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const dict = {
+      ar: {
+        dir: 'rtl',
+        label: 'العربية',
+        logo_role: 'Developer & UI/UX',
+        nav_home: 'الرئيسية',
+        nav_services: 'الخدمات',
+        nav_work: 'الأعمال',
+        nav_about: 'نبذة عني',
+        nav_contact: 'تواصل',
+        btn_talk: 'تواصل معي',
+        hero_hi: 'مرحباً، أنا Bezza Ahmed Amine',
+        hero_title: 'مبرمج ومطور برامج حاسوب <span class="italic">+ هاتف + مواقع + UI/UX Designer</span>',
+        hero_desc: 'أبني برامج حاسوب وتطبيقات هاتف ومواقع ويب عملية تجمع بين جودة الكود وأناقة التجربة البصرية.',
+        btn_work: 'تصفح أعمالي',
+        btn_about: 'نبذة عني',
+        scroll_down: 'اسحب للأسفل',
+        s1_t: 'برامج حاسوب',
+        s1_d: 'تطوير أنظمة مكتبية مخصصة وسريعة لإدارة الأعمال والمشاريع.',
+        s2_t: 'تطبيقات هاتف',
+        s2_d: 'تطبيقات عملية متجاوبة تعمل بسلاسة على الهواتف الذكية.',
+        s3_t: 'تطوير المواقع',
+        s3_d: 'مواقع سريعة ومتناسقة مع جميع الشاشات بأداء مستقر.',
+        s4_t: 'UI/UX Design',
+        s4_d: 'واجهات نظيفة تركز على وضوح الاستخدام وتجربة الزائر.',
+        work_eye: 'أعمال مختارة',
+        work_title: 'المشاريع',
+        work_link: 'اطلب مشروعك ←',
+        empty_t: 'قريباً',
+        empty_d: 'سيتم إضافة المشاريع البرمجية والتصميمية في هذا القسم لاحقاً.',
+        about_eye: 'نبذة عني',
+        about_title: 'البرمجة ليست فقط كيف يبدو البرنامج، بل كيف يعمل بسلاسة.',
+        about_desc: 'أركز على بناء حلول عملية ومستقرة تجمع بين البرمجة النظيفة والتصميم الهادئ المريح للمستخدم.',
+        st1: 'تخصصات تطوير',
+        st2: 'لغات عمل',
+        st3: 'تركيز على الجودة',
+        cta_eye: 'هل لديك فكرة مشروع؟',
+        cta_title: 'لنصنع معاً شيئاً مميزاً وعملياً.',
+        cta_btn: 'لنعمل معاً',
+        f_links: 'روابط',
+        f_srv: 'الخدمات',
+        f_contact: 'التواصل',
+        f_rights: 'جميع الحقوق محفوظة.',
+        copied: 'تم نسخ البريد الإلكتروني'
+      },
+      en: {
+        dir: 'ltr',
+        label: 'English',
+        logo_role: 'Developer & UI/UX',
+        nav_home: 'Home',
+        nav_services: 'Services',
+        nav_work: 'Work',
+        nav_about: 'About',
+        nav_contact: 'Contact',
+        btn_talk: "Let's Talk",
+        hero_hi: "Hi, I'm Bezza Ahmed Amine",
+        hero_title: 'Software, Mobile & Web Developer <span class="italic">+ UI/UX Designer</span>',
+        hero_desc: 'Building practical desktop software, mobile apps, and websites that combine clean engineering with refined user experience.',
+        btn_work: 'View My Work',
+        btn_about: 'About Me',
+        scroll_down: 'Scroll Down',
+        s1_t: 'Desktop Software',
+        s1_d: 'Custom, fast desktop systems tailored for business operations.',
+        s2_t: 'Mobile Apps',
+        s2_d: 'Responsive applications built for smooth everyday use.',
+        s3_t: 'Web Development',
+        s3_d: 'Fast, balanced websites that perform well across all screens.',
+        s4_t: 'UI/UX Design',
+        s4_d: 'Clean interfaces focused on clarity and effortless navigation.',
+        work_eye: 'Featured Work',
+        work_title: 'Selected Projects',
+        work_link: 'Start a Project →',
+        empty_t: 'Coming Soon',
+        empty_d: 'Software and design projects will be added to this section soon.',
+        about_eye: 'About Me',
+        about_title: "Good software is not just how it looks, it's how it works.",
+        about_desc: 'I focus on building reliable, practical digital products that pair clean code with calm, purposeful design.',
+        st1: 'Core Disciplines',
+        st2: 'Languages',
+        st3: 'Focus on Quality',
+        cta_eye: 'Have a project in mind?',
+        cta_title: "Let's Create Something Meaningful Together.",
+        cta_btn: "Let's Work Together",
+        f_links: 'Quick Links',
+        f_srv: 'Services',
+        f_contact: 'Contact',
+        f_rights: 'All rights reserved.',
+        copied: 'Email copied'
+      },
+      fr: {
+        dir: 'ltr',
+        label: 'Français',
+        logo_role: 'Developer & UI/UX',
+        nav_home: 'Accueil',
+        nav_services: 'Services',
+        nav_work: 'Projets',
+        nav_about: 'À propos',
+        nav_contact: 'Contact',
+        btn_talk: 'Discutons',
+        hero_hi: 'Bonjour, je suis Bezza Ahmed Amine',
+        hero_title: 'Développeur Desktop, Mobile & Web <span class="italic">+ UI/UX Designer</span>',
+        hero_desc: 'Je conçois des logiciels bureau, applications mobiles et sites web alliant rigueur technique et clarté visuelle.',
+        btn_work: 'Voir mes projets',
+        btn_about: 'À propos',
+        scroll_down: 'Défiler',
+        s1_t: 'Logiciels Bureau',
+        s1_d: 'Systèmes desktop rapides et adaptés à la gestion quotidienne.',
+        s2_t: 'Applications Mobiles',
+        s2_d: 'Applications fluides et réactives pensées pour les utilisateurs.',
+        s3_t: 'Sites Web',
+        s3_d: 'Sites web rapides et équilibrés sur tous les formats d’écran.',
+        s4_t: 'UI/UX Design',
+        s4_d: 'Interfaces épurées centrées sur la lisibilité et l’ergonomie.',
+        work_eye: 'Sélection',
+        work_title: 'Projets',
+        work_link: 'Lancer un projet →',
+        empty_t: 'Bientôt',
+        empty_d: 'Les projets logiciels et design seront ajoutés dans cette section prochainement.',
+        about_eye: 'À propos',
+        about_title: "Un bon logiciel n'est pas seulement beau, il fonctionne parfaitement.",
+        about_desc: 'Je m’attache à créer des solutions fiables et pratiques associant code propre et design sobre.',
+        st1: 'Domaines clés',
+        st2: 'Langues',
+        st3: 'Exigence qualité',
+        cta_eye: 'Un projet en tête ?',
+        cta_title: 'Créons ensemble quelque chose de solide et utile.',
+        cta_btn: 'Travaillons ensemble',
+        f_links: 'Liens',
+        f_srv: 'Services',
+        f_contact: 'Contact',
+        f_rights: 'Tous droits réservés.',
+        copied: 'E-mail copié'
+      }
+    };
+
+    let currentLang = 'en';
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const langLabel = document.getElementById('langLabel');
+
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langMenu.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => langMenu.classList.remove('open'));
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const data = dict[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = data.dir;
+      langLabel.textContent = data.label;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (data[key]) el.innerHTML = data[key];
+      });
+    }
+
+    applyLanguage('en');
+
+    document.querySelectorAll('#langMenu button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLanguage(btn.dataset.lang);
+        langMenu.classList.remove('open');
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const top = window.scrollY;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progress').style.width = (height > 0 ? (top / height) * 100 : 0) + '%';
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    document.getElementById('copyEmail').addEventListener('click', () => {
+      navigator.clipboard.writeText('bezzaahmedamine@gmail.com');
+      const note = document.getElementById('copyNote');
+      note.textContent = dict[currentLang].copied;
+      setTimeout(() => (note.textContent = ''), 2000);
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
