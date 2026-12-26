@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="claude:search" content="Portfolio of Bezza Ahmed Amine, a software, mobile and web developer and UI/UX designer, with services, project platforms and contact links including WhatsApp. Switches between Arabic, English and French." />
   <title>Bezza Ahmed Amine | Developer &amp; UI/UX Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,19 +11,19 @@
 
   <style>
     :root {
-      --bg: #F8F6F5;
-      --surface: #F0E9E8;
-      --white: #FFFCFA;
-      --burgundy: #203B5B;
-      --burgundy-tint: rgba(90, 96, 116, 0.10);
-      --black: #0B1727;
-      --muted: #5A6074;
-      --line: rgba(32, 59, 91, 0.15);
-      --navy: #203B5B;
-      --midnight: #0B1727;
-      --slate: #5A6074;
-      --mauve: #A99BAA;
-      --peach: #F3C5B5;
+      --bg: #F7F8FD;
+      --surface: #EEF0FC;
+      --white: #FFFFFF;
+      --burgundy: #4F46E5;
+      --burgundy-tint: rgba(79, 70, 229, 0.10);
+      --black: #1B2140;
+      --muted: #5B6280;
+      --line: rgba(79, 70, 229, 0.15);
+      --navy: #312E81;
+      --midnight: #1B2140;
+      --slate: #5B6280;
+      --mauve: #0D9488;
+      --peach: #99F6E4;
       --font-serif-ltr: 'Cormorant Garamond', Georgia, serif;
       --font-sans-ltr: 'Inter', sans-serif;
       --font-serif-ar: 'Amiri', Georgia, serif;
@@ -70,7 +71,7 @@
       left: 0;
       height: 3px;
       width: 0%;
-      background: linear-gradient(90deg, #203B5B, #5A6074, #A99BAA);
+      background: linear-gradient(90deg, #4F46E5, #5B6280, #0D9488);
       z-index: 999;
     }
 
@@ -83,7 +84,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(247, 244, 250, 0.94);
+      background: rgba(247, 248, 253, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
@@ -209,7 +210,7 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       min-width: 126px;
-      box-shadow: 0 14px 30px rgba(11, 11, 11, 0.08);
+      box-shadow: 0 14px 30px rgba(27, 33, 64, 0.08);
       opacity: 0;
       visibility: hidden;
       transform: translateY(6px);
@@ -235,7 +236,7 @@
     }
 
     .lang-list button:hover {
-      background: #F0E9E8;
+      background: #EEF0FC;
       color: var(--navy);
     }
 
@@ -270,7 +271,7 @@
       background: var(--slate);
       border-color: var(--slate);
       transform: translateY(-1px);
-      box-shadow: 0 5px 14px rgba(11, 23, 39, 0.12);
+      box-shadow: 0 5px 14px rgba(27, 33, 64, 0.12);
     }
 
     .btn-dark:active {
@@ -298,13 +299,13 @@
     }
 
     .btn-light:hover {
-      background: rgba(169, 155, 170, 0.12);
+      background: rgba(13, 148, 136, 0.12);
       border-color: var(--mauve);
       color: var(--navy);
     }
 
     .btn-light:active {
-      background: rgba(243, 197, 181, 0.24);
+      background: rgba(153, 246, 228, 0.24);
       border-color: var(--slate);
     }
 
@@ -350,7 +351,7 @@
     .short-rule {
       width: 48px;
       height: 2px;
-      background: linear-gradient(90deg, #203B5B, #5A6074, #A99BAA, transparent);
+      background: linear-gradient(90deg, #4F46E5, #5B6280, #0D9488, transparent);
       margin-bottom: 1.35rem;
     }
 
@@ -394,9 +395,9 @@
       aspect-ratio: 4 / 5;
       border-radius: 190px 190px 16px 96px;
       overflow: hidden;
-      background: #FFFFFF;
-      border: 1px solid rgba(32, 59, 91, 0.22);
-      box-shadow: 0 24px 55px rgba(90, 96, 116, 0.12);
+      background: linear-gradient(165deg, #C7D2FE, #DDD6FE 50%, #99F6E4);
+      border: 1px solid rgba(79, 70, 229, 0.22);
+      box-shadow: 0 24px 55px rgba(79, 70, 229, 0.12);
       animation: gentleFloat 6.5s var(--ease) infinite;
     }
 
@@ -405,7 +406,7 @@
       position: absolute;
       inset: 10px;
       border-radius: 180px 180px 10px 88px;
-      border: 1px solid rgba(32, 59, 91, 0.16);
+      border: 1px solid rgba(79, 70, 229, 0.16);
       pointer-events: none;
     }
 
@@ -455,7 +456,7 @@
     .service-col:hover {
       transform: translateY(-2px);
       border-color: var(--mauve);
-      box-shadow: 0 6px 18px rgba(11, 23, 39, 0.06);
+      box-shadow: 0 6px 18px rgba(27, 33, 64, 0.06);
     }
 
     .service-num {
@@ -550,7 +551,7 @@
     .quote-frame {
       position: relative;
       background: var(--white);
-      border: 1px solid rgba(169, 155, 170, 0.55);
+      border: 1px solid rgba(13, 148, 136, 0.55);
       border-radius: 28px 6px 28px 6px;
       padding: 2.8rem 2.1rem;
       text-align: center;
@@ -737,6 +738,49 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ألوان متدرجة */
+    .progress { background: linear-gradient(90deg, #4F46E5, #9333EA, #0D9488); }
+    .btn-dark { background: linear-gradient(90deg, #4F46E5, #7C3AED); border-color: transparent; }
+    .btn-dark:hover { background: linear-gradient(90deg, #4338CA, #6D28D9); border-color: transparent; }
+    .cta-strip { background: linear-gradient(90deg, #E0E7FF, #EDE9FE, #CCFBF1); }
+
+    /* واتساب والمنصات */
+    .wa-link { display: inline-flex !important; align-items: center; gap: .4rem; }
+    .links-title { font-size: 1.05rem; margin: 0 0 1rem; color: var(--navy); }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2.4rem; }
+    .link-card { display: flex; flex-direction: column; gap: .15rem; padding: 1.1rem 1.25rem; background: var(--white); border: 1px solid var(--line); border-radius: 4px 20px 4px 20px; text-decoration: none; color: var(--black); transition: transform .3s var(--ease), box-shadow .3s ease; }
+    .link-card small { color: var(--muted); font-size: .8rem; }
+    a.link-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(79, 70, 229, 0.14); }
+    .link-card.soon { border-style: dashed; opacity: .75; }
+
+    @media (max-width: 560px) { .top-actions .btn-dark { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .portrait-frame { animation: none; } html { scroll-behavior: auto; } }
+    html[dir="rtl"] .hero-title .italic { font-style: normal; font-size: .68em; line-height: 1.6; }
+
+    /* أزرار التواصل الثابتة */
+    .quick { position: fixed; bottom: 18px; right: 18px; z-index: 200; display: flex; flex-direction: column; gap: 10px; }
+    .quick > * { width: 52px; height: 52px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer; position: relative; box-shadow: 0 8px 20px rgba(27,33,64,.25); transition: transform .25s var(--ease); }
+    .quick > *:hover { transform: scale(1.1); }
+    .quick svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .toast { position: absolute; right: 62px; white-space: nowrap; background: var(--black); color: #fff; border-radius: 8px; padding: 4px 10px; font-size: .75rem; }
+    .toast:empty { display: none; }
+    footer { padding-bottom: 6rem; }
+
+    /* المشاريع والمنشورات */
+    .tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.6rem; }
+    .tabs button { font-family: inherit; font-size: .85rem; font-weight: 600; padding: .5rem 1.2rem; border-radius: 99px; border: 1px solid var(--line); background: var(--white); color: var(--muted); cursor: pointer; }
+    .tabs button[aria-pressed="true"] { background: linear-gradient(90deg, #4F46E5, #7C3AED); color: #fff; border-color: transparent; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.4rem; }
+    .card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--black); transition: transform .3s var(--ease), box-shadow .3s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(79,70,229,.16); }
+    .thumb { aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 1.3rem; background: linear-gradient(135deg, #4F46E5, #0D9488); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .card-body { padding: 1rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: .35rem; }
+    .card-body p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+    .badge { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: .1rem .7rem; border-radius: 99px; color: #fff; background: #4F46E5; }
+    .b-instagram { background: linear-gradient(90deg, #C13584, #E1306C); } .b-tiktok { background: #111; } .b-facebook { background: #1877F2; } .b-x { background: #000; } .b-youtube { background: #D00; }
+    .empty { grid-column: 1 / -1; }
   </style>
 </head>
 <body>
@@ -757,7 +801,9 @@
         <a href="#home" class="active" data-i18n="nav_home">الرئيسية</a>
         <a href="#services" data-i18n="nav_services">الخدمات</a>
         <a href="#work" data-i18n="nav_work">الأعمال</a>
+        <a href="#posts" data-i18n="nav_posts">منشوراتي</a>
         <a href="#about" data-i18n="nav_about">نبذة عني</a>
+        <a href="#links" data-i18n="nav_links">حساباتي</a>
         <a href="#contact" data-i18n="nav_contact">تواصل</a>
       </nav>
 
@@ -851,9 +897,37 @@
           <a href="#contact" class="link-arrow" data-i18n="work_link">اطلب مشروعك ←</a>
         </div>
 
-        <div class="projects-empty reveal">
-          <h3 class="serif" data-i18n="empty_t">قريباً</h3>
-          <p data-i18n="empty_d">سيتم إضافة المشاريع البرمجية والتصميمية في هذا القسم لاحقاً.</p>
+        <div class="tabs" id="projectTabs"></div>
+        <div class="cards" id="projectCards"></div>
+      </div>
+    </section>
+
+    <section class="section" id="posts" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="posts_eye">المحتوى</p>
+            <h2 class="section-title serif" data-i18n="posts_title">منشوراتي</h2>
+          </div>
+        </div>
+        <div class="tabs" id="postTabs"></div>
+        <div class="cards" id="postCards"></div>
+      </div>
+    </section>
+
+    <section class="section" id="links" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow" data-i18n="links_eye">تابعني</p>
+            <h2 class="section-title serif" data-i18n="links_title">مشاريعي وحساباتي</h2>
+          </div>
+        </div>
+        <div class="reveal">
+          <h3 class="links-title" data-i18n="links_work">أين أنشر مشاريعي</h3>
+          <div class="links-grid" id="projectLinks"></div>
+          <h3 class="links-title" data-i18n="links_social">حساباتي</h3>
+          <div class="links-grid" id="socialLinks"></div>
         </div>
       </div>
     </section>
@@ -872,13 +946,13 @@
         </div>
 
         <div class="quote-frame reveal">
-          <p>Good Code<br />Is Good<br />Business.</p>
+          <p dir="ltr">Good Code<br />Is Good<br />Business.</p>
           <span>Bezza Ahmed Amine</span>
         </div>
 
         <div class="stats-list reveal">
           <div class="stat-row">
-            <strong>4+</strong>
+            <strong dir="ltr">4+</strong>
             <span data-i18n="st1">تخصصات تطوير</span>
           </div>
           <div class="stat-row">
@@ -903,6 +977,12 @@
       </div>
     </section>
   </main>
+
+  <div class="quick">
+    <a href="https://wa.me/213557053130" target="_blank" rel="noopener" style="background:#1FAF55" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/><path d="M9 9c0 3.5 2.5 6 6 6l1-1.5-2-1-1 1c-1-.4-2-1.4-2.5-2.5l1-1-1-2L9 9z"/></svg></a>
+    <button type="button" id="quickMail" style="background:#4F46E5" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="toast" id="toast"></span></button>
+    <a href="tel:+213557053130" style="background:#0D9488" aria-label="Phone" title="+213 557 05 31 30"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+  </div>
 
   <footer id="contact">
     <div class="wrap">
@@ -934,6 +1014,7 @@
         <div class="footer-col">
           <h4 data-i18n="f_contact">التواصل</h4>
           <button class="email-btn" id="copyEmail">bezzaahmedamine@gmail.com</button>
+          <a class="wa-link" href="https://wa.me/213557053130" target="_blank" rel="noopener">WhatsApp: <bdi dir="ltr">+213 557 05 31 30</bdi></a>
           <p id="copyNote" style="font-size: 0.76rem; color: var(--burgundy); min-height: 1rem;"></p>
         </div>
       </div>
@@ -945,8 +1026,115 @@
   </footer>
 
   <script>
+    // البيانات يكتبها برنامج "مدير الموقع" في ملف data.js
+    let DATA = { projects: [], posts: [], profiles: {} };
+    const PROJECT_NAMES = ['GitHub', 'Google Play', 'Behance', 'Dribbble'];
+    const SOCIAL_NAMES = ['WhatsApp', 'LinkedIn', 'Facebook', 'Instagram', 'TikTok', 'YouTube', 'Twitter / X', 'Telegram'];
+    const CATEGORIES = ['desktop', 'mobile', 'web', 'design'];
+    const PLATFORMS = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', x: 'Twitter / X', youtube: 'YouTube' };
+    const active = { project: 'all', post: 'all' };
+    const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+    const pick = (names) => Object.fromEntries(names.map((n) => [n, n === 'WhatsApp' ? 'https://wa.me/213557053130' : safeUrl(DATA.profiles[n])]));
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function renderGroup(kind, items, field, keys, labelOf) {
+      const tabs = document.getElementById(kind + 'Tabs');
+      const cards = document.getElementById(kind + 'Cards');
+      tabs.textContent = '';
+      cards.textContent = '';
+      ['all', ...keys].forEach((key) => {
+        const count = items.filter((i) => key === 'all' || i[field] === key).length;
+        const button = el('button', '', (key === 'all' ? dict[currentLang].all : labelOf(key)) + ' (' + count + ')');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', active[kind] === key);
+        button.onclick = () => { active[kind] = key; renderAll(); };
+        tabs.append(button);
+      });
+      const shown = items.filter((i) => active[kind] === 'all' || i[field] === active[kind]);
+      if (!shown.length) {
+        const box = el('div', 'projects-empty empty');
+        box.append(el('h3', 'serif', dict[currentLang].empty_t));
+        cards.append(box);
+        return;
+      }
+      shown.forEach((item) => {
+        const card = el('a', 'card');
+        card.href = safeUrl(item.url) || '#';
+        card.target = '_blank';
+        card.rel = 'noopener';
+        const thumb = el('div', 'thumb');
+        if (item.image) {
+          const img = el('img');
+          img.src = item.image;
+          img.alt = item.title;
+          img.loading = 'lazy';
+          thumb.append(img);
+        } else {
+          thumb.textContent = labelOf(item[field]);
+          thumb.classList.add('b-' + item[field]);
+        }
+        const body = el('div', 'card-body');
+        const badge = el('span', 'badge b-' + item[field], labelOf(item[field]));
+        const title = el('strong', '', item.title);
+        title.dir = 'auto';
+        body.append(badge, title);
+        if (item.description) {
+          const text = el('p', '', item.description);
+          text.dir = 'auto';
+          body.append(text);
+        }
+        card.append(thumb, body);
+        cards.append(card);
+      });
+    }
+
+    function renderAll() {
+      renderGroup('project', DATA.projects, 'category', CATEGORIES, (k) => dict[currentLang]['c_' + k]);
+      renderGroup('post', DATA.posts, 'platform', Object.keys(PLATFORMS), (k) => PLATFORMS[k]);
+      renderLinks('projectLinks', pick(PROJECT_NAMES));
+      renderLinks('socialLinks', pick(SOCIAL_NAMES));
+    }
+
+    function renderLinks(id, links) {
+      const box = document.getElementById(id);
+      box.textContent = '';
+      Object.entries(links).forEach(([name, url]) => {
+        const card = document.createElement(url ? 'a' : 'div');
+        card.className = url ? 'link-card' : 'link-card soon';
+        if (url) { card.href = url; card.target = '_blank'; card.rel = 'noopener'; }
+        const title = document.createElement('strong');
+        title.textContent = name;
+        const note = document.createElement('small');
+        note.dir = 'auto';
+        note.textContent = !url ? dict[currentLang].soon : name === 'WhatsApp' ? '+213 557 05 31 30' : '↗';
+        if (name === 'WhatsApp') note.dir = 'ltr';
+        card.append(title, note);
+        box.append(card);
+      });
+    }
+
     const dict = {
       ar: {
+        nav_posts: 'منشوراتي',
+        posts_eye: 'المحتوى',
+        posts_title: 'منشوراتي',
+        all: 'الكل',
+        c_desktop: 'برامج الحاسوب',
+        c_mobile: 'تطبيقات الهاتف',
+        c_web: 'المواقع',
+        c_design: 'تصميم UI/UX',
+        nav_links: 'حساباتي',
+        links_eye: 'تابعني',
+        links_title: 'مشاريعي وحساباتي',
+        links_work: 'أين أنشر مشاريعي',
+        links_social: 'حساباتي',
+        soon: 'قريباً',
         dir: 'rtl',
         label: 'العربية',
         logo_role: 'Developer & UI/UX',
@@ -991,6 +1179,20 @@
         copied: 'تم نسخ البريد الإلكتروني'
       },
       en: {
+        nav_posts: 'Posts',
+        posts_eye: 'Content',
+        posts_title: 'My Posts',
+        all: 'All',
+        c_desktop: 'Desktop Software',
+        c_mobile: 'Mobile Apps',
+        c_web: 'Websites',
+        c_design: 'UI/UX Design',
+        nav_links: 'Profiles',
+        links_eye: 'Follow me',
+        links_title: 'My Projects & Profiles',
+        links_work: 'Where I publish my work',
+        links_social: 'My accounts',
+        soon: 'Coming soon',
         dir: 'ltr',
         label: 'English',
         logo_role: 'Developer & UI/UX',
@@ -1035,6 +1237,20 @@
         copied: 'Email copied'
       },
       fr: {
+        nav_posts: 'Publications',
+        posts_eye: 'Contenu',
+        posts_title: 'Mes publications',
+        all: 'Tout',
+        c_desktop: 'Logiciels',
+        c_mobile: 'Applications mobiles',
+        c_web: 'Sites web',
+        c_design: 'Design UI/UX',
+        nav_links: 'Profils',
+        links_eye: 'Suivez-moi',
+        links_title: 'Mes projets et profils',
+        links_work: 'Où je publie mes projets',
+        links_social: 'Mes comptes',
+        soon: 'Bientôt',
         dir: 'ltr',
         label: 'Français',
         logo_role: 'Developer & UI/UX',
@@ -1103,6 +1319,7 @@
         const key = el.dataset.i18n;
         if (data[key]) el.innerHTML = data[key];
       });
+      renderAll();
     }
 
     applyLanguage('en');
@@ -1137,6 +1354,24 @@
       note.textContent = dict[currentLang].copied;
       setTimeout(() => (note.textContent = ''), 2000);
     });
+
+    // زر البريد الثابت: ينسخ العنوان الموجود في أسفل الصفحة
+    document.getElementById('quickMail').addEventListener('click', async () => {
+      const address = document.getElementById('copyEmail').textContent.trim();
+      const toast = document.getElementById('toast');
+      try { await navigator.clipboard.writeText(address); toast.textContent = dict[currentLang].copied; }
+      catch (e) { toast.textContent = address; }
+      setTimeout(() => (toast.textContent = ''), 2500);
+    });
+
+    function loadData(src, retry) {
+      const tag = document.createElement('script');
+      tag.src = src;
+      tag.onload = () => { if (window.PORTFOLIO) { DATA = Object.assign(DATA, window.PORTFOLIO); renderAll(); } };
+      tag.onerror = () => { if (retry) loadData('data.js', false); };
+      document.body.append(tag);
+    }
+    loadData('data.js?v=' + Date.now(), true);
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
