@@ -1,6 +1,24 @@
 window.PORTFOLIO = {
  "projects": [
   {
+   "url": "",
+   "title": "masroofi",
+   "description": "an app to android to let you watch your wallet",
+   "category": "mobile",
+   "id": "1798316917563355500",
+   "logo": "images/1798316917563355500-logo.jpeg",
+   "shots": [
+    "images/1798316917563355500-1.jpg"
+   ],
+   "release_id": 498828619,
+   "tag": "p-1798316917563355500",
+   "download": {
+    "url": "https://github.com/midoubezza/portfolio/releases/download/p-1798316917563355500/Masroofi.apk",
+    "name": "Masroofi.apk",
+    "size": 370657
+   }
+  },
+  {
    "url": "https://github.com/midoubezza/neonet-mini",
    "title": "NeoNet_HUD",
    "description": "A software to watch your internet",
@@ -24,5 +42,5 @@ window.PORTFOLIO = {
   "Instagram": "https://www.instagram.com/bezza_ahmed_amine/",
   "Telegram": "https://t.me/bzamidou"
  },
- "updated": 1798316206066975600
+ "updated": 1798316933938773600
 };
