@@ -1,5 +1,7 @@
 window.PORTFOLIO = {
  "projects": [],
  "posts": [],
- "profiles": {}
+ "profiles": {
+  "Instagram": "https://www.instagram.com/bezza_ahmed_amine/"
+ }
 };
