@@ -1,7 +1,7 @@
 window.PORTFOLIO = {
  "projects": [
   {
-   "url": "",
+   "url": "https://github.com/midoubezza/neonet-mini",
    "title": "NeoNet_HUD",
    "description": "A software to watch your internet",
    "category": "desktop",
@@ -24,5 +24,5 @@ window.PORTFOLIO = {
   "Instagram": "https://www.instagram.com/bezza_ahmed_amine/",
   "Telegram": "https://t.me/bzamidou"
  },
- "updated": 1798314235250390200
+ "updated": 1798316206066975600
 };
