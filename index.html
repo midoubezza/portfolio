@@ -1065,20 +1065,27 @@
       }
       shown.forEach((item) => {
         const card = el('a', 'card');
-        card.href = safeUrl(item.url) || '#';
+        card.href = safeUrl(item.url) || safeUrl(item.download?.url) || '#';
         card.target = '_blank';
         card.rel = 'noopener';
         const thumb = el('div', 'thumb');
-        if (item.image) {
-          const img = el('img');
-          img.src = item.image;
-          img.alt = item.title;
-          img.loading = 'lazy';
-          thumb.append(img);
-        } else {
-          thumb.textContent = labelOf(item[field]);
-          thumb.classList.add('b-' + item[field]);
-        }
+      
+const previewImage =
+  item.image ||
+  item.logo ||
+  (Array.isArray(item.shots) ? item.shots[0] : null);
+
+if (previewImage) {
+  const img = el('img');
+  img.src = previewImage;
+  img.alt = item.title;
+  img.loading = 'lazy';
+  thumb.append(img);
+} else {
+  thumb.textContent = labelOf(item[field]);
+  thumb.classList.add('b-' + item[field]);
+}
+
         const body = el('div', 'card-body');
         const badge = el('span', 'badge b-' + item[field], labelOf(item[field]));
         const title = el('strong', '', item.title);
