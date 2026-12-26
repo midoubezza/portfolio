@@ -778,6 +778,14 @@
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .card-body { padding: 1rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: .35rem; }
     .card-body p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .65rem; }
+    .card-action { display: inline-flex; align-items: center; justify-content: center; padding: .48rem .85rem;
+      border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: var(--surface);
+      font-size: .78rem; font-weight: 700; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .card-action:hover { background: var(--burgundy-tint); color: var(--burgundy); transform: translateY(-1px); }
+    .card-action.primary { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+    .card-action.primary:hover { background: var(--navy); border-color: var(--navy); }
+
     .badge { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: .1rem .7rem; border-radius: 99px; color: #fff; background: #4F46E5; }
     .b-instagram { background: linear-gradient(90deg, #C13584, #E1306C); } .b-tiktok { background: #111; } .b-facebook { background: #1877F2; } .b-x { background: #000; } .b-youtube { background: #D00; }
     .empty { grid-column: 1 / -1; }
@@ -1064,28 +1072,25 @@
         return;
       }
       shown.forEach((item) => {
-        const card = el('a', 'card');
-        card.href = safeUrl(item.url) || safeUrl(item.download?.url) || '#';
-        card.target = '_blank';
-        card.rel = 'noopener';
+        const card = el('article', 'card');
         const thumb = el('div', 'thumb');
-      
-const previewImage =
-  item.image ||
-  item.logo ||
-  (Array.isArray(item.shots) ? item.shots[0] : null);
-
-if (previewImage) {
-  const img = el('img');
-  img.src = previewImage;
-  img.alt = item.title;
-  img.loading = 'lazy';
-  thumb.append(img);
-} else {
-  thumb.textContent = labelOf(item[field]);
-  thumb.classList.add('b-' + item[field]);
-}
-
+        const previewImage = item.image || item.logo ||
+          (Array.isArray(item.shots) && item.shots.length ? item.shots[0] : '');
+        if (previewImage) {
+          const img = el('img');
+          img.src = safeUrl(previewImage) || previewImage;
+          img.alt = item.title || '';
+          img.loading = 'lazy';
+          img.onerror = () => {
+            img.remove();
+            thumb.textContent = labelOf(item[field]);
+            thumb.classList.add('b-' + item[field]);
+          };
+          thumb.append(img);
+        } else {
+          thumb.textContent = labelOf(item[field]);
+          thumb.classList.add('b-' + item[field]);
+        }
         const body = el('div', 'card-body');
         const badge = el('span', 'badge b-' + item[field], labelOf(item[field]));
         const title = el('strong', '', item.title);
@@ -1096,6 +1101,24 @@ if (previewImage) {
           text.dir = 'auto';
           body.append(text);
         }
+        const actions = el('div', 'card-actions');
+        const projectUrl = safeUrl(item.url);
+        const downloadUrl = safeUrl(item.download && item.download.url);
+        if (projectUrl) {
+          const view = el('a', 'card-action primary', dict[currentLang].view_project || 'View Project');
+          view.href = projectUrl;
+          view.target = '_blank';
+          view.rel = 'noopener noreferrer';
+          actions.append(view);
+        }
+        if (downloadUrl) {
+          const download = el('a', 'card-action', dict[currentLang].download || 'Download');
+          download.href = downloadUrl;
+          download.target = '_blank';
+          download.rel = 'noopener noreferrer';
+          actions.append(download);
+        }
+        if (actions.childElementCount) body.append(actions);
         card.append(thumb, body);
         cards.append(card);
       });
@@ -1132,6 +1155,8 @@ if (previewImage) {
         posts_eye: 'المحتوى',
         posts_title: 'منشوراتي',
         all: 'الكل',
+        view_project: 'عرض المشروع',
+        download: 'تحميل',
         c_desktop: 'برامج الحاسوب',
         c_mobile: 'تطبيقات الهاتف',
         c_web: 'المواقع',
@@ -1190,6 +1215,8 @@ if (previewImage) {
         posts_eye: 'Content',
         posts_title: 'My Posts',
         all: 'All',
+        view_project: 'View Project',
+        download: 'Download',
         c_desktop: 'Desktop Software',
         c_mobile: 'Mobile Apps',
         c_web: 'Websites',
@@ -1248,6 +1275,8 @@ if (previewImage) {
         posts_eye: 'Contenu',
         posts_title: 'Mes publications',
         all: 'Tout',
+        view_project: 'Voir le projet',
+        download: 'Télécharger',
         c_desktop: 'Logiciels',
         c_mobile: 'Applications mobiles',
         c_web: 'Sites web',
