@@ -1,6 +1,27 @@
 window.PORTFOLIO = {
  "projects": [
   {
+   "url": "https://github.com/midoubezza/neonet-mini",
+   "title": "NeoNet_HUD",
+   "description": "A software to watch your internet",
+   "category": "desktop",
+   "id": "1798314207889960500",
+   "logo": "images/1798314207889960500-logo.png",
+   "shots": [
+    "images/1798314207889960500-1.jpeg"
+   ],
+   "release_id": 499533937,
+   "tag": "p-1798314207889960500-1798374889",
+   "download": {
+    "url": "https://github.com/midoubezza/portfolio/releases/download/p-1798314207889960500-1798374889/neonet_mini_hud.exe",
+    "name": "neonet_mini_hud.exe",
+    "size": 32370573
+   },
+   "updated_at": 1798375156472,
+   "version": "2.0",
+   "changes": "fix errors"
+  },
+  {
    "url": "",
    "title": "masroofi",
    "description": "an app to android to let you watch your wallet",
@@ -17,24 +38,6 @@ window.PORTFOLIO = {
     "name": "Masroofi.apk",
     "size": 370657
    }
-  },
-  {
-   "url": "https://github.com/midoubezza/neonet-mini",
-   "title": "NeoNet_HUD",
-   "description": "A software to watch your internet",
-   "category": "desktop",
-   "id": "1798314207889960500",
-   "logo": "images/1798314207889960500-logo.png",
-   "shots": [
-    "images/1798314207889960500-1.jpeg"
-   ],
-   "release_id": 498790763,
-   "tag": "p-1798314207889960500",
-   "download": {
-    "url": "https://github.com/midoubezza/portfolio/releases/download/p-1798314207889960500/NeoNet_HUD.exe",
-    "name": "NeoNet_HUD.exe",
-    "size": 6220499
-   }
   }
  ],
  "posts": [],
@@ -42,5 +45,5 @@ window.PORTFOLIO = {
   "Instagram": "https://www.instagram.com/bezza_ahmed_amine/",
   "Telegram": "https://t.me/bzamidou"
  },
- "updated": 1798316933938773600
+ "updated": 1798375156472171800
 };
