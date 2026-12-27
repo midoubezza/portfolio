@@ -778,17 +778,24 @@
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .card-body { padding: 1rem 1.15rem 1.15rem; display: flex; flex-direction: column; gap: .35rem; }
     .card-body p { font-size: .85rem; color: var(--muted); line-height: 1.6; }
-    .card-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .65rem; }
-    .card-action { display: inline-flex; align-items: center; justify-content: center; padding: .48rem .85rem;
-      border: 1px solid var(--line); border-radius: 999px; color: var(--navy); background: var(--surface);
-      font-size: .78rem; font-weight: 700; text-decoration: none; transition: background .2s ease, color .2s ease, transform .2s ease; }
-    .card-action:hover { background: var(--burgundy-tint); color: var(--burgundy); transform: translateY(-1px); }
-    .card-action.primary { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
-    .card-action.primary:hover { background: var(--navy); border-color: var(--navy); }
-
     .badge { align-self: flex-start; font-size: .72rem; font-weight: 700; padding: .1rem .7rem; border-radius: 99px; color: #fff; background: #4F46E5; }
     .b-instagram { background: linear-gradient(90deg, #C13584, #E1306C); } .b-tiktok { background: #111; } .b-facebook { background: #1877F2; } .b-x { background: #000; } .b-youtube { background: #D00; }
     .empty { grid-column: 1 / -1; }
+    .updated { align-self: flex-start; font-size: .75rem; font-weight: 700; color: #0F766E; background: #CCFBF1; border-radius: 8px; padding: .15rem .6rem; }
+    .news { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.4rem; }
+    .news:empty { display: none; }
+    .news button { font: inherit; font-size: .9rem; text-align: start; cursor: pointer; color: var(--black); background: linear-gradient(90deg, #E0E7FF, #CCFBF1); border: 1px solid var(--line); border-radius: 12px; padding: .7rem 1rem; }
+    .card a.thumb, .card .title-link { text-decoration: none; color: inherit; }
+    .thumb video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .thumb img.logo-only { width: 45%; height: 70%; object-fit: contain; }
+    .strip { display: flex; gap: 6px; padding: 8px 8px 0; }
+    .strip button { width: 56px; height: 38px; padding: 0; border: 2px solid var(--line); border-radius: 6px; overflow: hidden; cursor: pointer; background: #000; color: #fff; }
+    .strip button[aria-pressed="true"] { border-color: #4F46E5; }
+    .strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .title-row { display: flex; align-items: center; gap: .6rem; }
+    .app-logo { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; background: var(--surface); flex: none; }
+    .download { display: block; margin-top: .6rem; text-align: center; text-decoration: none; color: #fff; font-weight: 700; font-size: .9rem; padding: .6rem; border-radius: 10px; background: linear-gradient(90deg, #4F46E5, #7C3AED); }
+    .download:hover { filter: brightness(1.1); }
   </style>
 </head>
 <body>
@@ -905,6 +912,7 @@
           <a href="#contact" class="link-arrow" data-i18n="work_link">اطلب مشروعك ←</a>
         </div>
 
+        <div class="news" id="news" aria-live="polite"></div>
         <div class="tabs" id="projectTabs"></div>
         <div class="cards" id="projectCards"></div>
       </div>
@@ -1072,20 +1080,21 @@
         return;
       }
       shown.forEach((item) => {
-        const card = el('article', 'card');
+        if (item.download || item.video || item.logo || item.shots) {
+          cards.append(programCard(item, labelOf(item[field])));
+          return;
+        }
+        const card = el('a', 'card');
+        card.href = safeUrl(item.url) || '#';
+        card.target = '_blank';
+        card.rel = 'noopener';
+        card.dataset.item = item.id;
         const thumb = el('div', 'thumb');
-        const previewImage = item.image || item.logo ||
-          (Array.isArray(item.shots) && item.shots.length ? item.shots[0] : '');
-        if (previewImage) {
+        if (item.image) {
           const img = el('img');
-          img.src = safeUrl(previewImage) || previewImage;
-          img.alt = item.title || '';
+          img.src = item.image;
+          img.alt = item.title;
           img.loading = 'lazy';
-          img.onerror = () => {
-            img.remove();
-            thumb.textContent = labelOf(item[field]);
-            thumb.classList.add('b-' + item[field]);
-          };
           thumb.append(img);
         } else {
           thumb.textContent = labelOf(item[field]);
@@ -1096,35 +1105,137 @@
         const title = el('strong', '', item.title);
         title.dir = 'auto';
         body.append(badge, title);
+        updateNote(item, body);
         if (item.description) {
           const text = el('p', '', item.description);
           text.dir = 'auto';
           body.append(text);
         }
-        const actions = el('div', 'card-actions');
-        const projectUrl = safeUrl(item.url);
-        const downloadUrl = safeUrl(item.download && item.download.url);
-        if (projectUrl) {
-          const view = el('a', 'card-action primary', dict[currentLang].view_project || 'View Project');
-          view.href = projectUrl;
-          view.target = '_blank';
-          view.rel = 'noopener noreferrer';
-          actions.append(view);
-        }
-        if (downloadUrl) {
-          const download = el('a', 'card-action', dict[currentLang].download || 'Download');
-          download.href = downloadUrl;
-          download.target = '_blank';
-          download.rel = 'noopener noreferrer';
-          actions.append(download);
-        }
-        if (actions.childElementCount) body.append(actions);
         card.append(thumb, body);
         cards.append(card);
       });
     }
 
+    // بطاقة البرنامج: عرض توضيحي وشعار وتحميل مباشر
+    function programCard(item, label) {
+      const file = item.download && safeUrl(item.download.url);
+      const target = file || safeUrl(item.url);
+      const card = el('article', 'card');
+      card.dataset.item = item.id;
+      const link = (cls, text) => {
+        const a = el(target ? 'a' : 'div', cls, text);
+        if (target) a.href = target;
+        if (target && !file) { a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+      };
+      const image = (src, cls) => {
+        const img = el('img', cls);
+        img.src = src;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        return img;
+      };
+      const stage = el('div');
+      const views = [...(item.shots || (item.image ? [item.image] : [])), ...(item.video ? [item.video] : [])];
+      const strip = el('div', 'strip');
+      const view = (src) => {
+        let node;
+        if (src && src === item.video) {
+          node = el('div', 'thumb');
+          const video = el('video');
+          video.src = src;
+          video.controls = true;
+          video.preload = 'metadata';
+          video.playsInline = true;
+          node.append(video);
+        } else {
+          node = link('thumb');
+          if (src) node.append(image(src));
+          else if (item.logo) node.append(image(item.logo, 'logo-only'));
+          else node.textContent = label;
+        }
+        stage.replaceChildren(node);
+        [...strip.children].forEach((b, i) => b.setAttribute('aria-pressed', views[i] === src));
+      };
+      if (views.length > 1) {
+        views.forEach((src) => {
+          const button = el('button', '', src === item.video ? '▶' : '');
+          button.type = 'button';
+          button.setAttribute('aria-label', src === item.video ? 'video' : 'screenshot');
+          if (src !== item.video) button.append(image(src));
+          button.onclick = () => view(src);
+          strip.append(button);
+        });
+      }
+      view(views[0]);
+
+      const body = el('div', 'card-body');
+      const row = el('div', 'title-row');
+      if (item.logo) row.append(image(item.logo, 'app-logo'));
+      const title = link('title-link');
+      const name = el('strong', '', item.title);
+      name.dir = 'auto';
+      title.append(name);
+      row.append(title);
+      body.append(el('span', 'badge', label), row);
+      updateNote(item, body);
+      if (item.description) {
+        const text = el('p', '', item.description);
+        text.dir = 'auto';
+        body.append(text);
+      }
+      if (file) {
+        const mb = (item.download.size / 1048576).toFixed(1);
+        const button = link('download', '⬇ ' + dict[currentLang].download + ' (' + mb + ' MB)');
+        body.append(button);
+        if (safeUrl(item.url)) {
+          const source = el('a', 'title-link', 'GitHub ↗');
+          source.href = safeUrl(item.url);
+          source.target = '_blank';
+          source.rel = 'noopener';
+          body.append(source);
+        }
+      }
+      card.append(stage, ...(views.length > 1 ? [strip] : []), body);
+      return card;
+    }
+
+    // إشعار التحديثات
+    const formatDate = (ms) => new Date(ms).toLocaleDateString(
+      { ar: 'ar-DZ', en: 'en-GB', fr: 'fr-FR' }[currentLang], { day: 'numeric', month: 'long', year: 'numeric' });
+
+    function updateNote(item, body) {
+      if (!item.updated_at) return;
+      const version = item.version ? ' · ' + dict[currentLang].version + ' ' + item.version : '';
+      body.append(el('span', 'updated', '✓ ' + dict[currentLang].updated_on + ' ' + formatDate(item.updated_at) + version));
+      if (item.changes) {
+        const text = el('p', '', dict[currentLang].whats_new + ' ' + item.changes);
+        text.dir = 'auto';
+        body.append(text);
+      }
+    }
+
+    function renderNews() {
+      const box = document.getElementById('news');
+      box.textContent = '';
+      const recent = Date.now() - 14 * 86400000;  // يبقى الإشعار 14 يوماً
+      DATA.projects.filter((p) => p.updated_at > recent)
+        .sort((a, b) => b.updated_at - a.updated_at).slice(0, 3)
+        .forEach((p) => {
+          const note = el('button', '', '🔔 ' + dict[currentLang].updated_news + ' ' + p.title + ' · ' + formatDate(p.updated_at));
+          note.type = 'button';
+          note.onclick = () => {
+            active.project = 'all';
+            renderAll();
+            const card = document.querySelector('[data-item="' + CSS.escape(p.id) + '"]');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          };
+          box.append(note);
+        });
+    }
+
     function renderAll() {
+      renderNews();
       renderGroup('project', DATA.projects, 'category', CATEGORIES, (k) => dict[currentLang]['c_' + k]);
       renderGroup('post', DATA.posts, 'platform', Object.keys(PLATFORMS), (k) => PLATFORMS[k]);
       renderLinks('projectLinks', pick(PROJECT_NAMES));
@@ -1151,12 +1262,15 @@
 
     const dict = {
       ar: {
+        updated_on: "تم التحديث في",
+        version: "الإصدار",
+        whats_new: "الجديد:",
+        updated_news: "تحديث جديد:",
+        download: 'تحميل',
         nav_posts: 'منشوراتي',
         posts_eye: 'المحتوى',
         posts_title: 'منشوراتي',
         all: 'الكل',
-        view_project: 'عرض المشروع',
-        download: 'تحميل',
         c_desktop: 'برامج الحاسوب',
         c_mobile: 'تطبيقات الهاتف',
         c_web: 'المواقع',
@@ -1211,12 +1325,15 @@
         copied: 'تم نسخ البريد الإلكتروني'
       },
       en: {
+        updated_on: "Updated on",
+        version: "Version",
+        whats_new: "What's new:",
+        updated_news: "New update:",
+        download: 'Download',
         nav_posts: 'Posts',
         posts_eye: 'Content',
         posts_title: 'My Posts',
         all: 'All',
-        view_project: 'View Project',
-        download: 'Download',
         c_desktop: 'Desktop Software',
         c_mobile: 'Mobile Apps',
         c_web: 'Websites',
@@ -1271,12 +1388,15 @@
         copied: 'Email copied'
       },
       fr: {
+        updated_on: "Mis à jour le",
+        version: "Version",
+        whats_new: "Nouveautés :",
+        updated_news: "Nouvelle mise à jour :",
+        download: 'Télécharger',
         nav_posts: 'Publications',
         posts_eye: 'Contenu',
         posts_title: 'Mes publications',
         all: 'Tout',
-        view_project: 'Voir le projet',
-        download: 'Télécharger',
         c_desktop: 'Logiciels',
         c_mobile: 'Applications mobiles',
         c_web: 'Sites web',
