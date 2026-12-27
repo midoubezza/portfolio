@@ -3,8 +3,8 @@ window.PORTFOLIO = {
   {
    "url": "https://github.com/midoubezza/neonet-mini",
    "title": "NeoNet_HUD",
-   "description": "A software to watch your internet",
-   "category": "desktop",
+   "description": "Watch your connection pulse—without leaving your screen.",
+   "category": "mobile",
    "id": "1798314207889960500",
    "logo": "images/1798314207889960500-logo.png",
    "shots": [
@@ -45,5 +45,5 @@ window.PORTFOLIO = {
   "Instagram": "https://www.instagram.com/bezza_ahmed_amine/",
   "Telegram": "https://t.me/bzamidou"
  },
- "updated": 1798407910242720600
+ "updated": 1798409758834369000
 };
