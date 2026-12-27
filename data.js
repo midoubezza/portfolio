@@ -28,16 +28,16 @@ window.PORTFOLIO = {
    "category": "mobile",
    "id": "1798316917563355500",
    "logo": "images/1798316917563355500-logo.jpeg",
-   "shots": [
-    "images/1798316917563355500-1.jpg"
-   ],
    "release_id": 498828619,
    "tag": "p-1798316917563355500",
    "download": {
     "url": "https://github.com/midoubezza/portfolio/releases/download/p-1798316917563355500/Masroofi.apk",
     "name": "Masroofi.apk",
     "size": 370657
-   }
+   },
+   "shots": [
+    "images/1798316917563355500-1798407898887978100-1.jpeg"
+   ]
   }
  ],
  "posts": [],
@@ -45,5 +45,5 @@ window.PORTFOLIO = {
   "Instagram": "https://www.instagram.com/bezza_ahmed_amine/",
   "Telegram": "https://t.me/bzamidou"
  },
- "updated": 1798407421403077100
+ "updated": 1798407910242720600
 };
