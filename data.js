@@ -24,7 +24,7 @@ window.PORTFOLIO = {
   {
    "url": "",
    "title": "masroofi",
-   "description": "an app to android to let you watch your wallet",
+   "description": "A sleek Android wallet that turns daily spending into clear, colorful insights.",
    "category": "mobile",
    "id": "1798316917563355500",
    "logo": "images/1798316917563355500-logo.jpeg",
@@ -45,5 +45,5 @@ window.PORTFOLIO = {
   "Instagram": "https://www.instagram.com/bezza_ahmed_amine/",
   "Telegram": "https://t.me/bzamidou"
  },
- "updated": 1798375156472171800
+ "updated": 1798407421403077100
 };
